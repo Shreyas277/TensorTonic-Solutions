@@ -3,10 +3,8 @@ def dense_layer_forward(inputs: torch.Tensor, weight_matrix: torch.Tensor, biase
     """
     Returns an output vector in neuron order, preserving input dtype and device.
     """
-    a=torch.matmul(weight_matrix,inputs)
-    print(a)
-    sum2=torch.add(a,biases)
+    a=torch.add(torch.matmul(weight_matrix,inputs),biases)
     if nonlinear:
-        return torch.tanh(sum2)
-    return sum2
+        return torch.tanh(a)
+    return a
     pass
