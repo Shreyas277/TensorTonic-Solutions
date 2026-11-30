@@ -4,7 +4,9 @@ def scalar_neuron_module(inputs: torch.Tensor, weights: torch.Tensor, bias: torc
     """
     Returns a scalar tensor preserving the input dtype and device.
     """
+    #output=torch.add(bias,torch.matmul(weights,inputs))
+    output=torch.dot(weights,inputs) + bias
     if nonlinear:
-        return torch.tanh(torch.add(bias,torch.matmul(weights,inputs)))
-    return torch.add(bias,torch.matmul(weights,inputs))
+        return torch.tanh(output)
+    return output #torch.add(bias,torch.matmul(weights,inputs))
     pass
